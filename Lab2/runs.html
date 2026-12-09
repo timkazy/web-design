@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запуски — TextToSql Benchmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/animations.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TextToSql <span>Benchmark</span></a>
+      <nav id="main-nav" class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Обзор</a>
+        <a href="runs.html" class="nav-link active" aria-current="page">Запуски</a>
+        <a href="datasets.html" class="nav-link">Датасеты</a>
+        <a href="compare.html" class="nav-link">Сравнение</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">Тёмная тема</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Обзор</a>
+      <span>/</span>
+      <span>Запуски</span>
+    </nav>
+
+    <div class="page-header">
+      <div>
+        <h1>Журнал запусков</h1>
+        <p>Фильтрация и детальный просмотр прогонов моделей.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Новый запуск</button>
+    </div>
+
+    <div class="toolbar">
+      <input class="input" type="search" placeholder="Поиск по конфигурации или ID..." aria-label="Поиск по запускам">
+      <select class="input" aria-label="Фильтр по статусу">
+        <option value="all">Все статусы</option>
+        <option value="done">Готово</option>
+        <option value="review">Проверка</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Конфигурация</th>
+            <th>Датасет</th>
+            <th>Точность</th>
+            <th>Задержка</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#run-402</td>
+            <td>agent-v2.4-cot</td>
+            <td>retail-analytics-v2</td>
+            <td>88.2%</td>
+            <td>1.18 с</td>
+            <td><span class="badge badge-success">Готово</span></td>
+          </tr>
+          <tr>
+            <td>#run-401</td>
+            <td>agent-v2.3-rag</td>
+            <td>retail-analytics-v2</td>
+            <td>91.0%</td>
+            <td>1.64 с</td>
+            <td><span class="badge badge-success">Готово</span></td>
+          </tr>
+          <tr>
+            <td>#run-400</td>
+            <td>agent-v2.2-base</td>
+            <td>fintech-core</td>
+            <td>79.5%</td>
+            <td>1.45 с</td>
+            <td><span class="badge badge-warning">Проверка</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TextToSql Benchmark. Лабораторная работа №2.</p>
+    </div>
+  </footer>
+</body>
+</html>

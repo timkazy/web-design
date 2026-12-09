@@ -1,0 +1,38 @@
+.ds-spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--color-semantic-border, #e2e8f0);
+  border-top-color: var(--color-semantic-primary, #2563eb);
+  animation: ds-spin 0.75s linear infinite;
+}
+
+.ds-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.ds-spinner--md {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+
+.ds-spinner--lg {
+  width: 36px;
+  height: 36px;
+  border-width: 4px;
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner {
+    animation-duration: 2s;
+  }
+}

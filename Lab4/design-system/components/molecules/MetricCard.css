@@ -1,0 +1,41 @@
+.ds-metric-card {
+  background-color: var(--color-semantic-surface, #ffffff);
+  border: 1px solid var(--color-semantic-border, #e2e8f0);
+  border-radius: var(--radii-lg, 12px);
+  padding: 20px;
+  font-family: var(--font-family-body, 'Inter', system-ui, sans-serif);
+  max-width: 260px;
+}
+
+.ds-metric-card__label {
+  font-size: 13px;
+  color: var(--color-semantic-text-muted, #64748b);
+}
+
+.ds-metric-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ds-metric-card__value {
+  font-family: var(--font-family-display, 'Manrope', system-ui, sans-serif);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-semantic-text, #0f172a);
+}
+
+.ds-metric-card__delta {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ds-metric-card__delta--positive {
+  color: var(--color-semantic-success, #059669);
+}
+
+.ds-metric-card__delta--negative {
+  color: var(--color-semantic-danger, #dc2626);
+}

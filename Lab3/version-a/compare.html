@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сравнение — TextToSql Benchmark</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="scripts/theme.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TextToSql <span>Benchmark</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link">Обзор</a>
+        <a href="runs.html" class="nav-link">Запуски</a>
+        <a href="datasets.html" class="nav-link">Датасеты</a>
+        <a href="compare.html" class="nav-link active" aria-current="page">Сравнение</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">Тёмная тема</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Обзор</a>
+      <span>/</span>
+      <span>Сравнение</span>
+    </nav>
+
+    <div class="page-header">
+      <div>
+        <h1>Сравнение SQL-запросов</h1>
+        <p>Сопоставление эталонного запроса и результата генерации модели.</p>
+      </div>
+    </div>
+
+    <div class="diff-grid">
+      <article class="card">
+        <h3>Эталонный SQL (Gold)</h3>
+        <pre>SELECT customer_id, SUM(amount) AS total
+FROM orders
+WHERE created_at &gt;= '2026-01-01'
+GROUP BY customer_id
+ORDER BY total DESC
+LIMIT 10;</pre>
+      </article>
+      <article class="card">
+        <h3>Сгенерированный SQL (#run-401)</h3>
+        <pre>SELECT customer_id, SUM(amount) AS total
+FROM orders
+WHERE created_at &gt;= '2026-01-01'
+GROUP BY customer_id
+ORDER BY total DESC
+LIMIT 10;</pre>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TextToSql Benchmark. Лабораторная работа №2.</p>
+    </div>
+  </footer>
+</body>
+</html>

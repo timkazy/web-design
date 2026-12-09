@@ -1,0 +1,49 @@
+{
+  "color": {
+    "primitive": {
+      "white": { "value": "#FFFFFF", "type": "color" },
+      "blue": {
+        "50":  { "value": "#EFF6FF", "type": "color" },
+        "500": { "value": "#3B82F6", "type": "color" },
+        "600": { "value": "#2563EB", "type": "color" },
+        "700": { "value": "#1D4ED8", "type": "color" }
+      },
+      "gray": {
+        "50":  { "value": "#F8FAFC", "type": "color" },
+        "100": { "value": "#F1F5F9", "type": "color" },
+        "200": { "value": "#E2E8F0", "type": "color" },
+        "500": { "value": "#64748B", "type": "color" },
+        "700": { "value": "#334155", "type": "color" },
+        "900": { "value": "#0F172A", "type": "color" }
+      },
+      "green": {
+        "50":  { "value": "#ECFDF5", "type": "color" },
+        "600": { "value": "#059669", "type": "color" }
+      },
+      "amber": {
+        "50":  { "value": "#FFFBEB", "type": "color" },
+        "600": { "value": "#D97706", "type": "color" }
+      },
+      "red": {
+        "50":  { "value": "#FEF2F2", "type": "color" },
+        "600": { "value": "#DC2626", "type": "color" }
+      }
+    },
+    "semantic": {
+      "bg":            { "value": "{color.primitive.gray.50}", "type": "color" },
+      "surface":       { "value": "{color.primitive.white}", "type": "color" },
+      "border":        { "value": "{color.primitive.gray.200}", "type": "color" },
+      "text":          { "value": "{color.primitive.gray.900}", "type": "color" },
+      "textMuted":     { "value": "{color.primitive.gray.500}", "type": "color" },
+      "primary":       { "value": "{color.primitive.blue.600}", "type": "color" },
+      "primaryHover":  { "value": "{color.primitive.blue.700}", "type": "color" },
+      "primarySubtle": { "value": "{color.primitive.blue.50}", "type": "color" },
+      "success":       { "value": "{color.primitive.green.600}", "type": "color" },
+      "successSubtle": { "value": "{color.primitive.green.50}", "type": "color" },
+      "warning":       { "value": "{color.primitive.amber.600}", "type": "color" },
+      "warningSubtle": { "value": "{color.primitive.amber.50}", "type": "color" },
+      "danger":        { "value": "{color.primitive.red.600}", "type": "color" },
+      "dangerSubtle":  { "value": "{color.primitive.red.50}", "type": "color" }
+    }
+  }
+}

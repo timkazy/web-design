@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextToSql Benchmark — Оценка качества генерации SQL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">TextToSql <span>Benchmark</span></a>
+      <nav id="main-nav" class="nav" aria-label="Основная навигация">
+        <a href="#features">Преимущества</a>
+        <a href="#how-it-works">Как это работает</a>
+        <a href="#testimonials">Отзывы</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить тему">Тёмная</button>
+        <button id="burger-toggle" class="burger-btn" type="button" aria-expanded="false" aria-label="Открыть меню">☰</button>
+        <a href="#cta" class="btn btn-primary">Запустить тест</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <span class="hero-badge">Text-to-SQL Evaluation Platform</span>
+        <h1>Объективная оценка конфигураций агента для генерации SQL-запросов</h1>
+        <p>Отслеживайте точность, скорость и стоимость разных версий логики агента на реальных схемах баз данных в едином интерфейсе.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">Запустить бенчмарк</a>
+          <a href="#how-it-works" class="btn btn-secondary">Узнать подробнее</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Features -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">Ключевые возможности</h2>
+        <p class="section-subtitle">Системный подход к тестированию качества SQL-генерации без ручной рутины.</p>
+        <div class="grid">
+          <article class="card feature-card col-span-full">
+            <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <h3>Execution Accuracy</h3>
+            <p>Автоматическое сравнение результатов выполнения сгенерированного SQL и эталонного запроса на реальной БД.</p>
+          </article>
+          <article class="card feature-card col-span-full">
+            <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3>SQL-дифф и ревью</h3>
+            <p>Наглядное сравнение AST-структуры и текста запросов для быстрого поиска расхождений.</p>
+          </article>
+          <article class="card feature-card col-span-full">
+            <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <h3>Метрики и стоимость</h3>
+            <p>Учёт задержки ответа, расхода токенов и итоговой стоимости каждого прогона по конфигурациям.</p>
+          </article>
+          <article class="card feature-card col-span-full">
+            <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <h3>Экспорт отчётов</h3>
+            <p>Выгрузка готовых сводок по запускам для команды разработки и заказчиков в один клик.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how-it-works" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">Как это работает</h2>
+        <p class="section-subtitle">Четыре шага от загрузки датасета до готового сравнения конфигураций агента.</p>
+        <div class="grid">
+          <article class="card step-card col-span-full">
+            <span class="step-number">Шаг 1</span>
+            <h3>Выбор датасета</h3>
+            <p>Подключите готовый набор кейсов или загрузите собственную схему базы данных и эталонные запросы.</p>
+          </article>
+          <article class="card step-card col-span-full">
+            <span class="step-number">Шаг 2</span>
+            <h3>Запуск конфигураций</h3>
+            <p>Выберите одну или несколько конфигураций агента и запустите очередь выполнения.</p>
+          </article>
+          <article class="card step-card col-span-full">
+            <span class="step-number">Шаг 3</span>
+            <h3>Валидация SQL</h3>
+            <p>Платформа проверит синтаксис, выполнит запросы и сверит результаты с эталоном.</p>
+          </article>
+          <article class="card step-card col-span-full">
+            <span class="step-number">Шаг 4</span>
+            <h3>Анализ отчёта</h3>
+            <p>Изучите метрики точности, сравните прогоны и выберите лучшую конфигурацию агента для продакшена.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Testimonials -->
+    <section id="testimonials" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">Отзывы команд</h2>
+        <p class="section-subtitle">Как инженеры используют TextToSql Benchmark в своих проектах.</p>
+        <div class="grid">
+          <article class="card testimonial-card col-span-full">
+            <p class="quote">«Раньше мы проверяли изменения в логике агента вручную. Теперь за 5 минут видим точную разницу между конфигурациями на наших таблицах.»</p>
+            <div class="author">Алексей Смирнов <span>ML-инженер</span></div>
+          </article>
+          <article class="card testimonial-card col-span-full">
+            <p class="quote">«Удобный SQL-дифф и прозрачная таблица запусков помогли сократить количество регрессий в сложных JOIN-запросах на 30%.»</p>
+            <div class="author">Мария Волкова <span>Data Lead</span></div>
+          </article>
+          <article class="card testimonial-card col-span-full">
+            <p class="quote">«Отчёты по стоимости и задержке сразу показывают, какое изменение в пайплайне агента даёт реальный прирост качества.»</p>
+            <div class="author">Дмитрий Козлов <span>Backend-архитектор</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CTA + Footer -->
+    <section id="cta" class="section reveal">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Готовы протестировать конфигурации агента?</h2>
+          <p>Запустите первый прогон на базовом датасете и получите детальную сводку по качеству SQL.</p>
+          <a href="#" class="btn btn-primary">Начать тестирование</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TextToSql Benchmark. Лабораторная работа №1 по дисциплине «Веб-дизайн».</p>
+    </div>
+  </footer>
+</body>
+</html>

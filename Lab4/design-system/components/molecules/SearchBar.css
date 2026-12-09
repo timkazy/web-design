@@ -1,0 +1,10 @@
+.ds-search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+  max-width: 440px;
+}
+
+.ds-search-bar .ds-input {
+  flex: 1;
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>TextToSql Benchmark — Design Board (Мудборд, Токены, Компоненты)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    body { padding: 48px 0; background: var(--color-bg); }
+    .board { max-width: 1360px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 64px; }
+    .board-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 32px; }
+    .board-section h2 { font-size: 25px; margin-bottom: 8px; }
+    .board-desc { color: var(--color-text-muted); margin-bottom: 24px; font-size: 15px; }
+    .ref-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .ref-card { border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--color-bg); }
+    .ref-swatches { display: flex; gap: 6px; }
+    .ref-swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.1); }
+    .ref-meta { font-size: 13px; color: var(--color-text-muted); line-height: 1.45; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .color-card { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
+    .color-preview { height: 72px; }
+    .color-info { padding: 12px; font-size: 13px; }
+    .color-info strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .type-list { display: flex; flex-direction: column; gap: 16px; }
+    .type-row { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 10px; }
+    .type-meta { font-size: 13px; color: var(--color-text-muted); font-family: monospace; }
+    .tokens-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tokens-table th, .tokens-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-border); }
+    .btn-states { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .state-box { border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .state-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted); }
+    .btn-is-hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+    .btn-is-active { background: #1e40af; transform: translateY(1px); }
+    .btn-is-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <header>
+      <span class="hero-badge">Lab 1 · Design Board для Figma (html.to.design)</span>
+      <h1 style="font-size: 39px; margin-top: 8px;">TextToSql Benchmark — Мудборд, Токены и Компоненты</h1>
+    </header>
+
+    <!-- 1. Мудборд -->
+    <section class="board-section">
+      <h2>1. Мудборд и анализ референсов</h2>
+      <p class="board-desc">5 референсов современных DevTools / SaaS-платформ для проектирования интерфейса оценки конфигураций агента.</p>
+      <div class="ref-grid">
+        <article class="ref-card">
+          <strong>Linear (linear.app)</strong>
+          <div class="ref-swatches">
+            <span class="ref-swatch" style="background:#0f172a"></span>
+            <span class="ref-swatch" style="background:#5e6ad2"></span>
+            <span class="ref-swatch" style="background:#f8fafc"></span>
+          </div>
+          <p class="ref-meta"><strong>Шрифт:</strong> Inter (без засечек)<br><strong>Сетка:</strong> 12 колонок, крупные отступы<br><strong>CTA:</strong> Высококонтрастная кнопка + фокус на скорости.</p>
+        </article>
+        <article class="ref-card">
+          <strong>Vercel (vercel.com)</strong>
+          <div class="ref-swatches">
+            <span class="ref-swatch" style="background:#000000"></span>
+            <span class="ref-swatch" style="background:#0070f3"></span>
+            <span class="ref-swatch" style="background:#ffffff"></span>
+          </div>
+          <p class="ref-meta"><strong>Шрифт:</strong> Geist / Inter<br><strong>Сетка:</strong> Модульная 12-col<br><strong>CTA:</strong> Чёрная/белая инверсия + чёткая иерархия.</p>
+        </article>
+        <article class="ref-card">
+          <strong>Supabase (supabase.com)</strong>
+          <div class="ref-swatches">
+            <span class="ref-swatch" style="background:#1c1c1c"></span>
+            <span class="ref-swatch" style="background:#3ecf8e"></span>
+            <span class="ref-swatch" style="background:#ededed"></span>
+          </div>
+          <p class="ref-meta"><strong>Шрифт:</strong> Custom Sans + Mono<br><strong>Сетка:</strong> 12 колонок, карточки-блоки<br><strong>CTA:</strong> Изумрудный акцент для целевого действия.</p>
+        </article>
+        <article class="ref-card">
+          <strong>Raycast (raycast.com)</strong>
+          <div class="ref-swatches">
+            <span class="ref-swatch" style="background:#0d0d0d"></span>
+            <span class="ref-swatch" style="background:#ff6363"></span>
+            <span class="ref-swatch" style="background:#ffffff"></span>
+          </div>
+          <p class="ref-meta"><strong>Шрифт:</strong> Inter<br><strong>Сетка:</strong> Центрированный Hero + Bento-сетка<br><strong>CTA:</strong> Яркий акцент и минимум визуального шума.</p>
+        </article>
+        <article class="ref-card">
+          <strong>LangSmith (smith.langchain.com)</strong>
+          <div class="ref-swatches">
+            <span class="ref-swatch" style="background:#111827"></span>
+            <span class="ref-swatch" style="background:#2563eb"></span>
+            <span class="ref-swatch" style="background:#f9fafb"></span>
+          </div>
+          <p class="ref-meta"><strong>Шрифт:</strong> Inter / Manrope<br><strong>Сетка:</strong> 12 колонок, таблицы метрик<br><strong>CTA:</strong> Прямой призыв к запуску оценки.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Цветовая палитра -->
+    <section class="board-section">
+      <h2>2. Цветовая палитра с обоснованием (WCAG ≥ 4.5:1)</h2>
+      <p class="board-desc">5 базовых цветов: синий для доверия и инженерной точности, изумрудный для успешных метрик, нейтральный сланец для читаемости.</p>
+      <div class="palette-grid">
+        <div class="color-card">
+          <div class="color-preview" style="background:#2563eb"></div>
+          <div class="color-info"><strong>Primary</strong>#2563EB · Контраст 5.17:1</div>
+        </div>
+        <div class="color-card">
+          <div class="color-preview" style="background:#0f172a"></div>
+          <div class="color-info"><strong>Secondary</strong>#0F172A · Контраст 17.8:1</div>
+        </div>
+        <div class="color-card">
+          <div class="color-preview" style="background:#059669"></div>
+          <div class="color-info"><strong>Accent</strong>#059669 · Метрики и успех</div>
+        </div>
+        <div class="color-card">
+          <div class="color-preview" style="background:#111827"></div>
+          <div class="color-info"><strong>Neutral Dark</strong>#111827 · Основной текст</div>
+        </div>
+        <div class="color-card">
+          <div class="color-preview" style="background:#f8fafc; border-bottom:1px solid #e2e8f0"></div>
+          <div class="color-info"><strong>Neutral Light</strong>#F8FAFC · Фон страницы</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Типографическая шкала -->
+    <section class="board-section">
+      <h2>3. Типографическая шкала (Major Third 1.250, база 16px)</h2>
+      <p class="board-desc">Заголовки: Manrope (700/800). Основной текст: Inter (400/500/600).</p>
+      <div class="type-list">
+        <div class="type-row"><span style="font-family:var(--font-display); font-size:49px; font-weight:800;">H1 — TextToSql Benchmark</span><span class="type-meta">49px / 3.052rem</span></div>
+        <div class="type-row"><span style="font-family:var(--font-display); font-size:39px; font-weight:800;">H2 — Оценка конфигураций агента</span><span class="type-meta">39px / 2.441rem</span></div>
+        <div class="type-row"><span style="font-family:var(--font-display); font-size:31px; font-weight:700;">H3 — Ключевые возможности</span><span class="type-meta">31px / 1.953rem</span></div>
+        <div class="type-row"><span style="font-size:20px;">Lead — Отслеживайте точность, скорость и стоимость</span><span class="type-meta">20px / 1.25rem</span></div>
+        <div class="type-row"><span style="font-size:16px;">Body — Базовый текст интерфейса для карточек и описаний</span><span class="type-meta">16px / 1.00rem</span></div>
+        <div class="type-row"><span style="font-size:12px;">Caption — Вспомогательные подписи и бейджи</span><span class="type-meta">12px / 0.75rem</span></div>
+      </div>
+    </section>
+
+    <!-- 4. Дизайн-токены -->
+    <section class="board-section">
+      <h2>4. Дизайн-токены (Spacing 8px Grid &amp; Radii)</h2>
+      <table class="tokens-table">
+        <thead>
+          <tr><th>Токен</th><th>Значение</th><th>Назначение</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--space-xs / sm / md</code></td><td>4px / 8px / 16px</td><td>Внутренние отступы бейджей, кнопок и между элементами</td></tr>
+          <tr><td><code>--space-lg / xl / 2xl</code></td><td>24px / 32px / 48px</td><td>Отступы карточек, сетки и секций на мобильных</td></tr>
+          <tr><td><code>--space-3xl / 4xl</code></td><td>64px / 96px</td><td>Вертикальные отступы секций на десктопе</td></tr>
+          <tr><td><code>--radius-sm / md / lg / pill</code></td><td>4px / 8px / 16px / 999px</td><td>Скругления тегов, кнопок, карточек и бейджей</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Компоненты кнопок -->
+    <section class="board-section">
+      <h2>5. Компоненты кнопок (4 состояния)</h2>
+      <p class="board-desc">Состояния основного и вторичного вариантов кнопки для UI Kit в Figma.</p>
+      <div class="btn-states">
+        <div class="state-box">
+          <span class="state-label">Default</span>
+          <button class="btn btn-primary" type="button">Запустить тест</button>
+          <button class="btn btn-secondary" type="button">Подробнее</button>
+        </div>
+        <div class="state-box">
+          <span class="state-label">Hover</span>
+          <button class="btn btn-primary btn-is-hover" type="button">Запустить тест</button>
+          <button class="btn btn-secondary" style="border-color:var(--color-primary); color:var(--color-primary);" type="button">Подробнее</button>
+        </div>
+        <div class="state-box">
+          <span class="state-label">Active</span>
+          <button class="btn btn-primary btn-is-active" type="button">Запустить тест</button>
+          <button class="btn btn-secondary" style="transform:translateY(1px);" type="button">Подробнее</button>
+        </div>
+        <div class="state-box">
+          <span class="state-label">Disabled</span>
+          <button class="btn btn-primary btn-is-disabled" type="button" disabled>Запустить тест</button>
+          <button class="btn btn-secondary btn-is-disabled" type="button" disabled>Подробнее</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

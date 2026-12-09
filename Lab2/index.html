@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextToSql Benchmark — Обзор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/animations.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">TextToSql <span>Benchmark</span></a>
+      <nav id="main-nav" class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav-link active" aria-current="page">Обзор</a>
+        <a href="runs.html" class="nav-link">Запуски</a>
+        <a href="datasets.html" class="nav-link">Датасеты</a>
+        <a href="compare.html" class="nav-link">Сравнение</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">Тёмная тема</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Обзор бенчмарка</h1>
+        <p>Сводка по точности генерации SQL, задержкам и стоимости запусков.</p>
+      </div>
+      <a href="runs.html" class="btn btn-primary">Все запуски</a>
+    </div>
+
+    <section class="kpi-grid" aria-label="Ключевые показатели">
+      <article class="card">
+        <div class="kpi-label">Execution Accuracy (avg)</div>
+        <div class="kpi-value">84.6%</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Всего запусков</div>
+        <div class="kpi-value">128</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Средняя задержка</div>
+        <div class="kpi-value">1.42 с</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Активных датасетов</div>
+        <div class="kpi-value">6</div>
+      </article>
+    </section>
+
+    <section class="table-wrap" aria-label="Последние запуски">
+      <table>
+        <thead>
+          <tr>
+            <th>Запуск</th>
+            <th>Конфигурация</th>
+            <th>Датасет</th>
+            <th>Точность</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#run-402</td>
+            <td>agent-v2.4-cot</td>
+            <td>retail-analytics-v2</td>
+            <td>88.2%</td>
+            <td><span class="badge badge-success">Готово</span></td>
+          </tr>
+          <tr>
+            <td>#run-401</td>
+            <td>agent-v2.3-rag</td>
+            <td>retail-analytics-v2</td>
+            <td>91.0%</td>
+            <td><span class="badge badge-success">Готово</span></td>
+          </tr>
+          <tr>
+            <td>#run-400</td>
+            <td>agent-v2.2-base</td>
+            <td>fintech-core</td>
+            <td>79.5%</td>
+            <td><span class="badge badge-warning">Проверка</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TextToSql Benchmark. Лабораторная работа №2.</p>
+    </div>
+  </footer>
+</body>
+</html>

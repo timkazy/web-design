@@ -1,0 +1,7 @@
+temp/
+node_modules/
+AGENTS.md
+MD/
+Pdf/
+RAG_streamlit/
+reports/

@@ -1,0 +1,15 @@
+{
+  "font": {
+    "family": {
+      "display": { "value": "'Manrope', sans-serif", "type": "fontFamily" },
+      "body":    { "value": "'Inter', sans-serif", "type": "fontFamily" },
+      "mono":    { "value": "'JetBrains Mono', monospace", "type": "fontFamily" }
+    },
+    "size": {
+      "sm":   { "value": "14px", "type": "dimension" },
+      "base": { "value": "16px", "type": "dimension" },
+      "lg":   { "value": "20px", "type": "dimension" },
+      "xl":   { "value": "25px", "type": "dimension" }
+    }
+  }
+}
