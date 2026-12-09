@@ -39,6 +39,35 @@ jobs:
           cp -r Lab2 _site/Lab2
           cp -r Lab3 _site/Lab3
           cp -r Lab4/design-system/storybook-static _site/storybook
+          cat << 'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="ru">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Веб-дизайн — TextToSql</title>
+            <style>
+              body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+              h1 { margin-bottom: 8px; }
+              p { color: #475569; margin-bottom: 24px; }
+              ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+              a { display: block; padding: 16px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #2563eb; font-weight: 600; }
+              a:hover { border-color: #2563eb; }
+            </style>
+          </head>
+          <body>
+            <h1>Веб-дизайн — TextToSql</h1>
+            <p>Лабораторные работы 1–4</p>
+            <ul>
+              <li><a href="./Lab1/">Лабораторная работа 1 — Адаптивный лендинг</a></li>
+              <li><a href="./Lab2/">Лабораторная работа 2 — Многостраничный сайт</a></li>
+              <li><a href="./Lab3/version-a/">Лабораторная работа 3 — Версия A (A/B-тест)</a></li>
+              <li><a href="./Lab3/version-b/">Лабораторная работа 3 — Версия B (A/B-тест)</a></li>
+              <li><a href="./storybook/">Лабораторная работа 4 — Дизайн-система (Storybook)</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
